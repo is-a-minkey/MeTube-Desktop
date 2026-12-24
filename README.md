@@ -156,7 +156,6 @@ cd /downloads
 yt-dlp <url>
 ```
 
-
 The [Troubleshooting FAQ](https://github.com/alexta69/metube/wiki/Troubleshooting-FAQ) covers common problems. Ask questions in [Discussions](https://github.com/alexta69/metube/discussions/categories/q-a); [issues](https://github.com/alexta69/metube/issues) are for bugs in MeTube itself.
 
 ## Scope and contributing
