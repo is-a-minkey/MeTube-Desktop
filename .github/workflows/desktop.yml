@@ -1,0 +1,26 @@
+name: desktop
+on: workflow_dispatch
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install -g pnpm@12.6.0
+      - uses: astral-sh/setup-uv@v7
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxcb-cursor0
+      - shell: bash
+        run: |
+          uv run --python 3.13 --with "${{ runner.os == 'Linux' && 'pywebview[qt]' || 'pywebview' }}" --with psutil --with pyinstaller python desktop/build.py
+          tar -czf MeTube-${{ runner.os }}.tar.gz -C dist .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MeTube-${{ runner.os }}
+          path: MeTube-${{ runner.os }}.tar.gz
